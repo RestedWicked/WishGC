@@ -1,0 +1,22 @@
+{
+    "Group": "RestedWicked",
+    "Name": "WishGC",
+    "Version": "0.0.1",
+    "Description": "An example plugin for HyTale!",
+    "Authors": [
+        {
+            "Name": "RestedWicked"
+        }
+    ],
+    "Website": "https://git.radiantware.xyz/restedwicked/wishgc",
+    "ServerVersion": "*",
+    "Dependencies": {
+        
+    },
+    "OptionalDependencies": {
+        
+    },
+    "DisabledByDefault": false,
+    "Main": "xyz.restedwicked.wishgc.WishGC",
+    "IncludesAssetPack": true
+}
