@@ -1,6 +1,6 @@
 package xyz.restedwicked.wishgc;
 
-import com.hypixel.hytale.protocol.GameMode;
+import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.command.system.CommandContext;
 import com.hypixel.hytale.server.core.command.system.basecommands.CommandBase;
@@ -12,19 +12,23 @@ import javax.annotation.Nonnull;
  */
 public class WishGCCommand extends CommandBase {
 
-    private final String pluginName;
-    private final String pluginVersion;
+    private final HytaleLogger LOGGER;
 
-    public WishGCCommand(String pluginName, String pluginVersion) {
+    public WishGCCommand(HytaleLogger logger) {
         super("wishgc", "Queues Hytale Garbage Collection");
-        //this.setPermissionGroup(GameMode.Adventure);
+        LOGGER = logger;
+
         this.requirePermission("wishgc.gc");
-        this.pluginName = pluginName;
-        this.pluginVersion = pluginVersion;
     }
 
     @Override
     protected void executeSync(@Nonnull CommandContext ctx) {
-        ctx.sendMessage(Message.raw("Hello from the " + pluginName + " v" + pluginVersion + " plugin!"));
+        LOGGER.atInfo().log("Starting Garbage Collection");
+
+        if (ctx.isPlayer()) {
+            ctx.sendMessage(Message.raw("Starting Garbage Collection"));
+        }
+
+        System.gc();
     }
 }
